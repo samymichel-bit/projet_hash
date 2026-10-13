@@ -1,0 +1,5 @@
+*.o
+final
+.vscode/
+*.code-workspace
+.DS_Store
