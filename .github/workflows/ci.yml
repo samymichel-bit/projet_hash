@@ -1,0 +1,29 @@
+name: CI : Table de hachage C11
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperation du depot
+        uses: actions/checkout@v4
+
+      - name: Compilation stricte et tests ASan/UBSan
+        run: |
+          make clean
+          make
+          make test
+
+      - name: Execution CLI stats et benchmark
+        run: |
+          ./final --help
+          ./final --stats
+          ./final --benchmark
+
+      - name: Verification typographique (zero tiret cadratin)
+        run: |
+          ! grep -rn $'\xe2\x80\x94\|\xe2\x80\x93' --exclude-dir=.git .

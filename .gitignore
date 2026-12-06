@@ -1,5 +1,6 @@
 *.o
 final
+test_runner
 .vscode/
 *.code-workspace
 .DS_Store
